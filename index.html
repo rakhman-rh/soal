@@ -3,176 +3,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kartu Soal Interaktif Indonesia</title>
+<title>Kartu Remi Interaktif - 50 Soal Indonesia</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 
-  body {
-    font-family: 'Roboto', sans-serif;
+body {
     margin: 0;
-    background: linear-gradient(120deg, #f0f4ff, #d0e8ff);
+    font-family: 'Roboto', sans-serif;
+    background: #2e2e2e;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-  }
+}
 
-  .container {
-    perspective: 1500px;
-    width: 350px;
-    max-width: 90%;
-  }
-
-  .card {
+.container {
+    text-align: center;
     width: 100%;
-    background: #fff;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    transition: transform 0.8s;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.progress {
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.card-container {
+    perspective: 1500px;
+}
+
+.card {
+    width: 100%;
+    padding-top: 140%; /* rasio kartu remi klasik 2.5:3.5 in ~ 0.714 -> 140% */
+    position: relative;
     transform-style: preserve-3d;
+    transition: transform 0.8s ease;
     cursor: pointer;
-    padding: 30px;
-    min-height: 200px;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card .front, .card .back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 15px;
     text-align: center;
-    font-size: 20px;
-    position: relative;
-  }
+    font-size: 18px;
+    line-height: 1.4;
+    color: #222;
+}
 
-  .card.flipped {
-    transform: rotateY(180deg);
-  }
-
-  .card .front, .card .back {
-    position: absolute;
-    width: 100%;
-    backface-visibility: hidden;
-    top: 0;
-    left: 0;
-  }
-
-  .card .back {
-    transform: rotateY(180deg);
+.card .front {
+    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Card_back_02.svg/1200px-Card_back_02.svg.png') no-repeat center/cover;
+    color: #fff;
     font-weight: bold;
-    color: #2c3e50;
-  }
+}
 
-  .buttons {
+.card .back {
+    background: url('https://upload.wikimedia.org/wikipedia/commons/2/25/Playing_card_heart_A.svg') no-repeat center/contain;
+    transform: rotateY(180deg);
+    color: #000;
+    font-weight: bold;
+    padding: 20px;
+}
+
+.buttons {
+    margin-top: 20px;
     display: flex;
     justify-content: center;
-    margin-top: 20px;
-  }
+    gap: 10px;
+}
 
-  .buttons button {
-    background: linear-gradient(90deg,#4CAF50,#45a049);
+button {
+    padding: 10px 18px;
+    border-radius: 8px;
     border: none;
-    padding: 12px 25px;
-    margin: 0 5px;
-    border-radius: 10px;
-    font-size: 16px;
-    color: #fff;
     cursor: pointer;
-    transition: all 0.3s;
-  }
-
-  .buttons button:hover {
-    transform: scale(1.05);
-  }
-
-  .progress {
-    margin-bottom: 15px;
-    text-align: center;
-    color: #333;
+    background: #ff4757;
+    color: #fff;
     font-weight: bold;
-  }
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #ff6b81;
+}
+
+@media(max-width: 500px) {
+    .card .front, .card .back {
+        font-size: 16px;
+    }
+}
 </style>
 </head>
 <body>
 
 <div class="container">
-  <div class="progress" id="progress">Soal 1 dari 50</div>
-  <div class="card" id="card">
-    <div class="front" id="front"></div>
-    <div class="back" id="back"></div>
-  </div>
-  <div class="buttons">
-    <button id="prevBtn">Sebelumnya</button>
-    <button id="flipBtn">Balik Kartu</button>
-    <button id="nextBtn">Berikutnya</button>
-  </div>
+    <div class="progress" id="progress">Soal 1 dari 50</div>
+    <div class="card-container">
+        <div class="card" id="card">
+            <div class="front" id="front">Soal</div>
+            <div class="back" id="back">Jawaban</div>
+        </div>
+    </div>
+    <div class="buttons">
+        <button id="prevBtn">Sebelumnya</button>
+        <button id="flipBtn">Balik Kartu</button>
+        <button id="nextBtn">Berikutnya</button>
+    </div>
 </div>
 
 <script>
 const soalArray = [
-    "Siapakah Presiden pertama Indonesia?",
-    "Apa ibu kota Indonesia?",
-    "Berapa jumlah provinsi di Indonesia?",
-    "Apa bahasa resmi Indonesia?",
-    "Sebutkan satu pulau terbesar di Indonesia!",
-    "Apa lambang negara Indonesia?",
-    "Apa semboyan negara Indonesia?",
-    "Siapa Wali Kota Jakarta sekarang?",
-    "Apa lagu kebangsaan Indonesia?",
-    "Apa warna bendera Indonesia?",
-    "Sebutkan satu danau terbesar di Indonesia!",
-    "Apa gunung tertinggi di Indonesia?",
-    "Sebutkan satu tarian tradisional Indonesia!",
-    "Apa makanan khas Indonesia dari Jawa Timur?",
-    "Apa agama mayoritas di Indonesia?",
-    "Sebutkan satu kota di Sumatera!",
-    "Apa alat musik tradisional Indonesia dari Jawa?",
-    "Apa hasil bumi terkenal dari Kalimantan?",
-    "Apa nama pulau paling barat Indonesia?",
-    "Apa nama pulau paling timur Indonesia?",
-    "Apa warna lambang Garuda Pancasila?",
-    "Siapa pahlawan nasional yang dikenal sebagai 'Bapak Pendidikan Indonesia'?",
-    "Sebutkan satu hewan endemik Indonesia!",
-    "Apa nama candi terkenal di Yogyakarta?",
-    "Sebutkan satu candi terkenal di Jawa Tengah!",
-    "Apa makanan khas Indonesia dari Sumatera Barat?",
-    "Apa nama laut yang berada di sebelah selatan Jawa?",
-    "Apa nama sungai terpanjang di Indonesia?",
-    "Sebutkan satu tarian tradisional dari Bali!",
-    "Apa julukan Indonesia karena banyak pulau?",
-    "Apa olahraga tradisional Indonesia dari Betawi?",
-    "Sebutkan satu hasil laut Indonesia!",
-    "Apa nama pulau yang dikenal sebagai Pulau Seribu?",
-    "Siapa Presiden Indonesia saat ini?",
-    "Apa nama candi Hindu terbesar di Indonesia?",
-    "Apa nama candi Buddha terbesar di Indonesia?",
-    "Apa nama gunung berapi terkenal di Jawa Timur?",
-    "Apa nama suku di Papua yang terkenal dengan rumah adatnya?",
-    "Sebutkan satu makanan khas Bali!",
-    "Apa nama stadion terbesar di Indonesia?",
-    "Apa nama kapal perang Indonesia?",
-    "Apa nama hutan tropis terkenal di Kalimantan?",
-    "Apa nama tarian tradisional dari Sumatera Utara?",
-    "Apa nama rumah adat khas Minangkabau?",
-    "Apa nama alat musik tradisional dari Sumatera Barat?",
-    "Apa nama sungai terpanjang di Sumatera?",
-    "Apa pulau terbesar kedua di Indonesia setelah Kalimantan?",
-    "Apa makanan khas Manado?",
-    "Apa julukan Jakarta?",
-    "Sebutkan satu tarian tradisional dari Jawa Tengah!"
+"Siapakah Presiden pertama Indonesia?","Apa ibu kota Indonesia?","Berapa jumlah provinsi di Indonesia?",
+"Apa bahasa resmi Indonesia?","Sebutkan satu pulau terbesar di Indonesia!","Apa lambang negara Indonesia?",
+"Apa semboyan negara Indonesia?","Siapa Wali Kota Jakarta sekarang?","Apa lagu kebangsaan Indonesia?",
+"Apa warna bendera Indonesia?","Sebutkan satu danau terbesar di Indonesia!","Apa gunung tertinggi di Indonesia?",
+"Sebutkan satu tarian tradisional Indonesia!","Apa makanan khas Indonesia dari Jawa Timur?","Apa agama mayoritas di Indonesia?",
+"Sebutkan satu kota di Sumatera!","Apa alat musik tradisional Indonesia dari Jawa?","Apa hasil bumi terkenal dari Kalimantan?",
+"Apa nama pulau paling barat Indonesia?","Apa nama pulau paling timur Indonesia?","Apa warna lambang Garuda Pancasila?",
+"Siapa pahlawan nasional yang dikenal sebagai 'Bapak Pendidikan Indonesia'?","Sebutkan satu hewan endemik Indonesia!","Apa nama candi terkenal di Yogyakarta?",
+"Sebutkan satu candi terkenal di Jawa Tengah!","Apa makanan khas Indonesia dari Sumatera Barat?","Apa nama laut yang berada di sebelah selatan Jawa?",
+"Apa nama sungai terpanjang di Indonesia?","Sebutkan satu tarian tradisional dari Bali!","Apa julukan Indonesia karena banyak pulau?",
+"Apa olahraga tradisional Indonesia dari Betawi?","Sebutkan satu hasil laut Indonesia!","Apa nama pulau yang dikenal sebagai Pulau Seribu?",
+"Siapa Presiden Indonesia saat ini?","Apa nama candi Hindu terbesar di Indonesia?","Apa nama candi Buddha terbesar di Indonesia?",
+"Apa nama gunung berapi terkenal di Jawa Timur?","Apa nama suku di Papua yang terkenal dengan rumah adatnya?","Sebutkan satu makanan khas Bali!",
+"Apa nama stadion terbesar di Indonesia?","Apa nama kapal perang Indonesia?","Apa nama hutan tropis terkenal di Kalimantan?",
+"Apa nama tarian tradisional dari Sumatera Utara?","Apa nama rumah adat khas Minangkabau?","Apa nama alat musik tradisional dari Sumatera Barat?",
+"Apa nama sungai terpanjang di Sumatera?","Apa pulau terbesar kedua di Indonesia setelah Kalimantan?","Apa makanan khas Manado?",
+"Apa julukan Jakarta?","Sebutkan satu tarian tradisional dari Jawa Tengah!"
 ];
 
 const jawabanArray = [
-    "Soekarno","Jakarta","38 provinsi (per 2025)","Bahasa Indonesia","Pulau Kalimantan",
-    "Garuda Pancasila","Bhinneka Tunggal Ika","Heru Budi Hartono (2025)","Indonesia Raya","Merah dan putih",
-    "Danau Toba","Puncak Jaya","Tari Saman","Rawon","Islam",
-    "Medan","Gamelan","Batubara","Pulau Weh","Pulau Papua",
-    "Emas","Ki Hajar Dewantara","Komodo","Candi Prambanan","Candi Borobudur",
-    "Rendang","Laut Jawa","Sungai Kapuas","Tari Kecak","Negeri Kepulauan",
-    "Sepak Takraw","Ikan tuna","Kepulauan Seribu","Joko Widodo","Candi Prambanan",
-    "Candi Borobudur","Gunung Bromo","Suku Dani","Babi guling","Gelora Bung Karno",
-    "KRI (Kapal Perang Republik Indonesia)","Hutan Hujan Tropis Kalimantan","Tari Tor-Tor","Rumah Gadang","Talempong",
-    "Sungai Musi","Sumatera","Tinutuan (Bubur Manado)","Kota Metropolitan / Kota Tua","Tari Bedhaya"
+"Soekarno","Jakarta","38 provinsi (per 2025)","Bahasa Indonesia","Pulau Kalimantan",
+"Garuda Pancasila","Bhinneka Tunggal Ika","Heru Budi Hartono (2025)","Indonesia Raya","Merah dan putih",
+"Danau Toba","Puncak Jaya","Tari Saman","Rawon","Islam",
+"Medan","Gamelan","Batubara","Pulau Weh","Pulau Papua",
+"Emas","Ki Hajar Dewantara","Komodo","Candi Prambanan","Candi Borobudur",
+"Rendang","Laut Jawa","Sungai Kapuas","Tari Kecak","Negeri Kepulauan",
+"Sepak Takraw","Ikan tuna","Kepulauan Seribu","Joko Widodo","Candi Prambanan",
+"Candi Borobudur","Gunung Bromo","Suku Dani","Babi guling","Gelora Bung Karno",
+"KRI (Kapal Perang Republik Indonesia)","Hutan Hujan Tropis Kalimantan","Tari Tor-Tor","Rumah Gadang","Talempong",
+"Sungai Musi","Sumatera","Tinutuan (Bubur Manado)","Kota Metropolitan / Kota Tua","Tari Bedhaya"
 ];
 
 let currentIndex = 0;
-
 const frontEl = document.getElementById('front');
 const backEl = document.getElementById('back');
 const cardEl = document.getElementById('card');
@@ -199,7 +188,6 @@ document.getElementById('prevBtn').addEventListener('click', () => {
     updateCard();
 });
 
-// Initialize first card
 updateCard();
 </script>
 
