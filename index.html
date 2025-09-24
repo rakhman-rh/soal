@@ -5,66 +5,120 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>50 Soal Interaktif Indonesia</title>
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
     body {
-        font-family: 'Arial', sans-serif;
+        font-family: 'Roboto', sans-serif;
         background: linear-gradient(120deg, #fdfbfb, #ebedee);
         display: flex;
-        flex-direction: column;
+        justify-content: center;
         align-items: center;
-        padding: 50px 20px;
+        min-height: 100vh;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at center, rgba(255,255,255,0.1), transparent 70%);
+        animation: rotateBG 20s linear infinite;
+        z-index: 0;
+    }
+
+    @keyframes rotateBG {
+        from { transform: rotate(0deg);}
+        to { transform: rotate(360deg);}
     }
 
     .container {
+        position: relative;
+        z-index: 1;
         background: white;
-        border-radius: 15px;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        padding: 30px;
-        max-width: 600px;
-        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        padding: 40px 30px;
+        max-width: 650px;
+        width: 90%;
         text-align: center;
-        transition: all 0.3s ease;
+        transition: background 0.5s;
     }
 
     h1 {
         color: #333;
-        margin-bottom: 20px;
+        margin-bottom: 25px;
+        font-size: 28px;
+    }
+
+    .progress {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 15px;
     }
 
     .soal, .jawaban {
-        font-size: 18px;
+        font-size: 20px;
         margin: 20px 0;
-    }
-
-    button {
-        background: #4CAF50;
-        color: white;
-        border: none;
-        padding: 12px 25px;
-        margin: 10px 5px;
-        font-size: 16px;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-    button:hover {
-        background: #45a049;
-        transform: scale(1.05);
+        min-height: 60px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
     }
 
     .jawaban {
-        display: none;
-        color: #2c3e50;
         font-weight: bold;
+        color: #2c3e50;
+    }
+
+    .visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    button {
+        background: linear-gradient(90deg, #4CAF50, #45a049);
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        margin: 10px 5px;
+        font-size: 16px;
+        border-radius: 12px;
+        cursor: pointer;
         transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    button:active::after {
+        content: '';
+        position: absolute;
+        width: 120%;
+        height: 120%;
+        background: rgba(255,255,255,0.3);
+        top: -10%;
+        left: -10%;
+        border-radius: 50%;
+        animation: clickWave 0.5s;
+    }
+
+    @keyframes clickWave {
+        0% { transform: scale(0); opacity: 1; }
+        100% { transform: scale(1); opacity: 0; }
     }
 
 </style>
 </head>
 <body>
 
-<div class="container">
+<div class="container" id="container">
     <h1>50 Soal Interaktif Indonesia</h1>
+    <div class="progress" id="progress">Soal 1 dari 50</div>
     <div class="soal" id="soal"></div>
     <div class="jawaban" id="jawaban"></div>
     <button id="showAnswerBtn">Tampilkan Jawaban</button>
@@ -105,6 +159,125 @@ const soalArray = [
     "Apa julukan Indonesia karena banyak pulau?",
     "Apa olahraga tradisional Indonesia dari Betawi?",
     "Sebutkan satu hasil laut Indonesia!",
+    "Apa nama pulau yang dikenal sebagai Pulau Seribu?",
+    "Siapa Presiden Indonesia saat ini?",
+    "Apa nama candi Hindu terbesar di Indonesia?",
+    "Apa nama candi Buddha terbesar di Indonesia?",
+    "Apa nama gunung berapi terkenal di Jawa Timur?",
+    "Apa nama suku di Papua yang terkenal dengan rumah adatnya?",
+    "Sebutkan satu makanan khas Bali!",
+    "Apa nama stadion terbesar di Indonesia?",
+    "Apa nama kapal perang Indonesia?",
+    "Apa nama hutan tropis terkenal di Kalimantan?",
+    "Apa nama tarian tradisional dari Sumatera Utara?",
+    "Apa nama rumah adat khas Minangkabau?",
+    "Apa nama alat musik tradisional dari Sumatera Barat?",
+    "Apa nama sungai terpanjang di Sumatera?",
+    "Apa pulau terbesar kedua di Indonesia setelah Kalimantan?",
+    "Apa makanan khas Manado?",
+    "Apa julukan Jakarta?",
+    "Sebutkan satu tarian tradisional dari Jawa Tengah!"
+];
+
+const jawabanArray = [
+    "Soekarno",
+    "Jakarta",
+    "38 provinsi (per 2025)",
+    "Bahasa Indonesia",
+    "Pulau Kalimantan",
+    "Garuda Pancasila",
+    "Bhinneka Tunggal Ika",
+    "Heru Budi Hartono (2025)",
+    "Indonesia Raya",
+    "Merah dan putih",
+    "Danau Toba",
+    "Puncak Jaya",
+    "Tari Saman",
+    "Rawon",
+    "Islam",
+    "Medan",
+    "Gamelan",
+    "Batubara",
+    "Pulau Weh",
+    "Pulau Papua",
+    "Emas",
+    "Ki Hajar Dewantara",
+    "Komodo",
+    "Candi Prambanan",
+    "Candi Borobudur",
+    "Rendang",
+    "Laut Jawa",
+    "Sungai Kapuas",
+    "Tari Kecak",
+    "Negeri Kepulauan",
+    "Sepak Takraw",
+    "Ikan tuna",
+    "Kepulauan Seribu",
+    "Joko Widodo",
+    "Candi Prambanan",
+    "Candi Borobudur",
+    "Gunung Bromo",
+    "Suku Dani",
+    "Babi guling",
+    "Gelora Bung Karno",
+    "KRI (Kapal Perang Republik Indonesia)",
+    "Hutan Hujan Tropis Kalimantan",
+    "Tari Tor-Tor",
+    "Rumah Gadang",
+    "Talempong",
+    "Sungai Musi",
+    "Sumatera",
+    "Tinutuan (Bubur Manado)",
+    "Kota Metropolitan / Kota Tua",
+    "Tari Bedhaya"
+];
+
+let currentSoal = 0;
+const colors = ["#FFDEE9", "#B5FFFC", "#FFEDBC", "#D4FFBC", "#E0C3FC", "#FFB3BA", "#BAE1FF", "#FFFABF"];
+
+const soalEl = document.getElementById('soal');
+const jawabanEl = document.getElementById('jawaban');
+const progressEl = document.getElementById('progress');
+const containerEl = document.getElementById('container');
+const showAnswerBtn = document.getElementById('showAnswerBtn');
+const nextSoalBtn = document.getElementById('nextSoalBtn');
+
+function tampilSoal() {
+    if(currentSoal < soalArray.length){
+        containerEl.style.background = colors[currentSoal % colors.length];
+        progressEl.textContent = `Soal ${currentSoal+1} dari ${soalArray.length}`;
+        soalEl.classList.remove('visible');
+        jawabanEl.classList.remove('visible');
+        jawabanEl.style.display = "none";
+        setTimeout(() => {
+            soalEl.textContent = soalArray[currentSoal];
+            soalEl.classList.add('visible');
+        }, 300);
+    } else {
+        soalEl.textContent = "Selamat! Anda telah menyelesaikan semua soal.";
+        jawabanEl.style.display = "none";
+        showAnswerBtn.style.display = "none";
+        nextSoalBtn.style.display = "none";
+        progressEl.textContent = "";
+    }
+}
+
+showAnswerBtn.addEventListener('click', () => {
+    jawabanEl.textContent = `Jawaban: ${jawabanArray[currentSoal]}`;
+    jawabanEl.style.display = "block";
+    setTimeout(() => jawabanEl.classList.add('visible'), 50);
+});
+
+nextSoalBtn.addEventListener('click', () => {
+    currentSoal++;
+    tampilSoal();
+});
+
+tampilSoal();
+</script>
+
+</body>
+</html>
     "Apa nama pulau yang dikenal sebagai Pulau Seribu?",
     "Siapa Presiden Indonesia saat ini?",
     "Apa nama candi Hindu terbesar di Indonesia?",
